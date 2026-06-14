@@ -1,28 +1,26 @@
-const travel = (req, res) => {
-    const trips = [
-        {
-            name: 'Gale Reef',
-            image: 'reef1.jpg',
-            description: 'Sed et augue lorem. In sit amet placerat arcu.'
-        },
-        {
-            name: 'Dawson’s Reef',
-            image: 'reef2.jpg',
-            description: 'Integer magna leo, posuere et dignissim vitae.'
-        },
-        {
-            name: 'Claire’s Reef',
-            image: 'reef3.jpg',
-            description: 'Donec sed felis risus. Nulla facilisi.'
-        }
-    ];
+const tripsEndpoint = 'http://localhost:3000/api/trips';
 
-    res.render('travel', {
-        title: 'Travlr Getaways',
-        trips: trips
-    });
+const options = {
+    method: 'GET',
+    headers: {
+        Accept: 'application/json'
+    }
 };
 
-module.exports = {
-    travel
+const travel = async function (req, res, next) {
+    await fetch(tripsEndpoint, options)
+        .then(function(response) {
+            return response.json();
+        })
+        .then(function(trips) {
+            res.render('travel', {
+                title: 'Travlr Getaways',
+                trips: trips
+            });
+        })
+        .catch(function(error) {
+            res.status(500).send(error.message);
+        });
 };
+
+module.exports.travel = travel;

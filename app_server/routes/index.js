@@ -1,16 +1,14 @@
-const express = require('express');
-const router = express.Router();
+var express = require('express');
+var router = express.Router();
 
-const ctrlTravel = require('../controllers/travel');
+var travelController = require('../controllers/travel');
 
 
-router.get('/', (req, res) => {
-    res.render('index', {
-        title: 'Travlr Getaways'
-    });
+router.get('/', function(req, res, next) {
+    res.redirect('/travel');
 });
 
 
-router.get('/travel', ctrlTravel.travel);
+router.get('/travel', travelController.travel);
 
 module.exports = router;
